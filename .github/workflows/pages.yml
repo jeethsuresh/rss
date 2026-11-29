@@ -1,41 +1,46 @@
-name: Deploy GitHub Pages
+name: Project website
 
 on:
   push:
-    branches:
-      - main
-    paths:
-      - "site/**"
-      - ".github/workflows/pages.yml"
+    branches: [main]
+    paths: ["site/**", ".github/workflows/pages.yml", "protocols/**"]
+  pull_request:
+    paths: ["site/**", ".github/workflows/pages.yml", "protocols/**"]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: project-website-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  validate:
+    name: Validate project website
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify static site and documented contracts
+        run: python3 site/build.py --check
+
   deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: gravitas-linux
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload site artifact
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: site
-
-      - name: Deploy to GitHub Pages
+      - name: Publish project website
         id: deployment
         uses: actions/deploy-pages@v4

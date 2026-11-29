@@ -1,156 +1,42 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>RSS Reader — Local-first desktop reading</title>
-    <meta
-      name="description"
-      content="Local-first desktop RSS reader with Read Later, MLB & F1 sports, and AI assist. Download for macOS, Windows, and Linux."
-    />
-    <base href="/rss/" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="atmosphere" aria-hidden="true"></div>
-
-    <header class="hero">
-      <p class="eyebrow">Desktop · Local SQLite · Open source</p>
-      <h1 class="brand">RSS Reader</h1>
-      <p class="lede">
-        A local-first reader for feeds, saved pages, sports, and light AI assist —
-        data stays on your machine.
-      </p>
-      <div class="cta-row">
-        <a class="cta primary" href="#downloads">Download</a>
-        <a
-          class="cta ghost"
-          href="https://github.com/jeethsuresh/rss"
-          rel="noopener noreferrer"
-          >GitHub</a
-        >
-      </div>
-    </header>
-
-    <main>
-      <section class="capability" id="feeds">
-        <h2>Feeds</h2>
-        <p>
-          Subscribe to RSS and Atom sources, refresh on a schedule, and move
-          through articles with keyboard shortcuts. Star, mark read, and open
-          originals in your browser — without an account.
-        </p>
-      </section>
-
-      <section class="capability" id="read-later">
-        <h2>Read Later</h2>
-        <p>
-          Save URLs into a dedicated queue, archive when you’re done, and drop
-          links onto the dock or window. Capture pages to revisit without losing
-          the feed timeline.
-        </p>
-      </section>
-
-      <section class="capability" id="sports">
-        <h2>Sports</h2>
-        <p>
-          Follow MLB teams with schedules, standings, and game detail. Track F1
-          weekends across practice, qualifying, and race sessions with
-          classification and championship views.
-        </p>
-      </section>
-
-      <section class="capability" id="ai">
-        <h2>AI assist</h2>
-        <p>
-          Queue crawl and triage jobs against saved pages. Settings hold your
-          keys and preferences; the queue persists locally and resumes after
-          restart.
-        </p>
-      </section>
-
-      <section class="downloads" id="downloads">
-        <h2>Download</h2>
-        <p class="downloads-meta">
-          Latest release:
-          <span id="release-tag">loading…</span>
-          · Builds are <strong>unsigned</strong>
-        </p>
-        <ul class="download-list">
-          <li>
-            <a
-              class="download"
-              data-asset="mac-dmg"
-              href="https://github.com/jeethsuresh/rss/releases/download/v0.1.4/RSS-Reader-0.1.4-mac-arm64.dmg"
-              >macOS (Apple Silicon) · DMG</a
-            >
-          </li>
-          <li>
-            <a
-              class="download"
-              data-asset="win-exe"
-              href="https://github.com/jeethsuresh/rss/releases/download/v0.1.4/RSS-Reader-0.1.4-win-x64.exe"
-              >Windows · NSIS installer</a
-            >
-          </li>
-          <li>
-            <a
-              class="download"
-              data-asset="linux-deb"
-              href="https://github.com/jeethsuresh/rss/releases/download/v0.1.4/RSS-Reader-0.1.4-linux-amd64.deb"
-              >Ubuntu / Debian · .deb</a
-            >
-          </li>
-          <li>
-            <a
-              class="download"
-              data-asset="linux-rpm"
-              href="https://github.com/jeethsuresh/rss/releases/download/v0.1.4/RSS-Reader-0.1.4-linux-x86_64.rpm"
-              >Fedora / RHEL · .rpm</a
-            >
-          </li>
-          <li>
-            <a
-              class="download"
-              data-asset="linux-pacman"
-              href="https://github.com/jeethsuresh/rss/releases/download/v0.1.4/RSS-Reader-0.1.4-linux-x64.pacman"
-              >Arch · .pacman</a
-            >
-          </li>
-          <li>
-            <a
-              class="download"
-              data-asset="linux-appimage"
-              href="https://github.com/jeethsuresh/rss/releases/download/v0.1.4/RSS-Reader-0.1.4-linux-x86_64.AppImage"
-              >Linux · AppImage</a
-            >
-          </li>
-        </ul>
-        <p class="downloads-more">
-          <a
-            href="https://github.com/jeethsuresh/rss/releases"
-            rel="noopener noreferrer"
-            >All releases on GitHub</a
-          >
-        </p>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <p>
-        <a href="https://github.com/jeethsuresh/rss" rel="noopener noreferrer"
-          >jeethsuresh/rss</a
-        >
-        · Local database file <code>rss.db</code> in the app userData folder
-      </p>
-    </footer>
-
-    <script src="app.js" defer></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bring your subscriptions and saved articles into one reader. Keep a local desktop library, or connect the optional hosted service from the web and iOS.">
+  <meta name="theme-color" content="#101b24">
+  <meta property="og:title" content="RSS Reader · Gravitas">
+  <meta property="og:description" content="Bring your subscriptions and saved articles into one reader. Keep a local desktop library, or connect the optional hosted service from the web and iOS.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jeethsuresh.github.io/rss/">
+  <link rel="canonical" href="https://jeethsuresh.github.io/rss/">
+  <link rel="stylesheet" href="./gravitas.css">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <title>RSS Reader · Gravitas</title>
+</head>
+<body style="--accent:#f0bf9a">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header wrap">
+  <a class="brand" href="https://gravitas.cool"><span class="brand-mark" aria-hidden="true"></span>GRAVITAS</a>
+  <nav aria-label="Page"><a href="#capabilities">Capabilities</a><a href="#protocols">Protocols</a><a href="#downloads">Get RSS Reader</a></nav>
+</header>
+<main id="main">
+  <section class="hero wrap" aria-labelledby="project-title">
+    <div class="hero-copy"><p class="eyebrow">Reading &amp; feeds</p><h1 id="project-title">RSS Reader</h1><p class="headline">Follow what matters to you.</p><p class="lede">Bring your subscriptions and saved articles into one reader. Keep a local desktop library, or connect the optional hosted service from the web and iOS.</p><div class="actions"><a href="https://github.com/jeethsuresh/rss/releases" class="button primary">GitHub Releases</a><a href="https://apps.gravitas.cool/apps/rss" class="button secondary">View in Bazaar</a><a href="https://news.gravitas.cool" class="text-link">Open web app</a></div></div>
+    <div class="identity-panel"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="icon-stage"><img class="product-icon" src="./product.png" alt="" width="150" height="150"></div><p>Reading &amp; feeds<span>Part of the Gravitas collection</span></p></div>
+  </section>
+  <div class="platform-band"><div class="wrap platforms"><span class="eyebrow">Available on</span><div><span>macOS</span><span>Windows</span><span>Linux</span><span>Web</span><span>iOS client</span><span>News on Android</span></div></div></div>
+  <section id="capabilities" class="section wrap" aria-labelledby="capability-title">
+    <div class="section-intro"><p class="eyebrow">What you can do</p><h2 id="capability-title">Built around<br>your everyday.</h2></div><div class="feature-grid"><article class="feature"><h3>Your reading collection</h3><p>Follow RSS feeds, browse articles and keep read state and saved items with your library.</p></article><article class="feature"><h3>Local desktop storage</h3><p>The Go backend owns feed polling, synchronization and SQLite while Electron presents the reader.</p></article><article class="feature"><h3>Optional hosted reading</h3><p>A multi-tenant server connects the web reader and server-backed clients to a shared library.</p></article><article class="feature"><h3>Read across devices</h3><p>The SwiftUI iOS client delegates feeds and state to the server. Bazaar’s News Android wrapper opens the hosted reader.</p></article></div>
+  </section>
+  <section class="note-section"><div class="wrap note"><span class="eyebrow">In practice</span><p>The iOS app is a server client. The News Android wrapper is published by the appstore repository and requires a network connection.</p></div></section>
+  <section id="protocols" class="section wrap protocol-section" aria-labelledby="protocol-title">
+    <div class="section-intro"><p class="eyebrow">For connected apps</p><h2 id="protocol-title">Protocols &<br>capabilities.</h2><p>How RSS Reader connects to the rest of your setup.</p></div>
+    <div class="protocol-content"><div class="registry-heading"><span class="tag">No provider declared</span><a href="./integration.json" class="">Integration manifest</a></div><h3>Protocol Capability Registry</h3><p>This project does not currently declare or register a provider protocol in the Gravitas Protocol Capability Registry. The interfaces below describe its own integrations; they are not PCR capabilities.</p><h3 class="connections-title">Project interfaces</h3><div class="table-scroll"><table><caption class="sr-only">Project interfaces and integrations</caption><tbody><tr><th scope="row">RSS feeds over HTTP</th><td>The backend fetches and polls subscriptions.</td></tr><tr><th scope="row">JSON-RPC</th><td>Desktop uses newline-delimited stdin/stdout messages; hosted web uses authenticated same-origin RPC.</td></tr><tr><th scope="row">Gravitas PKCE</th><td>Account access for the hosted service.</td></tr></tbody></table></div><p class="fine"><a href="https://github.com/jeethsuresh/iam-server/blob/main/docs/protocol-registry.md" class="">Read the Gravitas PCR contract</a> · <a href="https://github.com/jeethsuresh/appstore/blob/main/protocols/appstore/1.0.0.json" class="">Authoritative appstore specification</a></p></div>
+  </section>
+  <section id="downloads" class="download-section"><div class="wrap"><p class="eyebrow">Make it yours</p><h2>Get RSS Reader.</h2><div class="download-grid"><article><h3>GitHub Releases</h3><p>Open GitHub Releases for published packages, version notes and checksums where supplied. Available assets vary by project and release.</p><a href="https://github.com/jeethsuresh/rss/releases" class="button primary">View releases</a></article><article><h3>Bazaar</h3><p>Open the project’s Bazaar listing for available platforms, verified installers and release notes. Downloads may require Gravitas sign-in.</p><a href="https://apps.gravitas.cool/apps/rss" class="button secondary">View in Bazaar</a></article></div><a href="https://github.com/jeethsuresh/rss" class="text-link">Explore the repository</a></div></section>
+  <section class="section wrap sources" aria-labelledby="source-title"><div><p class="eyebrow">From the source</p><h2 id="source-title">Details you can inspect.</h2><p>Capabilities reviewed on 2026-11-29, against repository revision <code>e4c285b68fc8</code>.</p></div><div class="source-list"><a href="https://github.com/jeethsuresh/rss/blob/e4c285b68fc843cb4d3a62a87b5995590bce394c/README.md" class="source-link">README.md</a><a href="https://github.com/jeethsuresh/rss/blob/e4c285b68fc843cb4d3a62a87b5995590bce394c/docs/architecture.md" class="source-link">docs/architecture.md</a></div></section>
+</main>
+<footer class="wrap"><div><a class="brand" href="https://gravitas.cool">GRAVITAS</a><p>Explore more from the collection.</p></div><nav aria-label="Related projects"><a href="https://jeethsuresh.github.io/appstore/" class="related-link">Bazaar</a><a href="https://jeethsuresh.github.io/river/" class="related-link">River</a><a href="https://jeethsuresh.github.io/office/" class="related-link">Office</a><a href="https://jeethsuresh.github.io/spacetime/" class="related-link">Spacetime</a></nav><p class="footer-meta">RSS Reader · <a href="https://github.com/jeethsuresh/rss" class="">Source</a> · <a href="https://apps.gravitas.cool" class="">App collection</a></p></footer>
+</body>
 </html>

@@ -1,0 +1,26 @@
+{
+  "name": "RSS Reader",
+  "slug": "rss",
+  "repository": "https://github.com/jeethsuresh/rss",
+  "canonical": "https://jeethsuresh.github.io/rss/",
+  "reviewed_on": "2026-11-29",
+  "source_revision": "e4c285b68fc843cb4d3a62a87b5995590bce394c",
+  "pcr_role": "none",
+  "provided_protocols": [],
+  "consumed_protocols": [],
+  "registry_api_version": null,
+  "interfaces": [
+    [
+      "RSS feeds over HTTP",
+      "The backend fetches and polls subscriptions."
+    ],
+    [
+      "JSON-RPC",
+      "Desktop uses newline-delimited stdin/stdout messages; hosted web uses authenticated same-origin RPC."
+    ],
+    [
+      "Gravitas PKCE",
+      "Account access for the hosted service."
+    ]
+  ]
+}
