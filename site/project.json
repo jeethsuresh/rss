@@ -1,0 +1,81 @@
+{
+  "name": "RSS Reader",
+  "category": "Reading & feeds",
+  "headline": "Follow what matters to you.",
+  "description": "Bring your subscriptions and saved articles into one reader. Keep a local desktop library, or connect the optional hosted service from the web and iOS.",
+  "platforms": [
+    "macOS",
+    "Windows",
+    "Linux",
+    "Web",
+    "iOS client",
+    "News on Android"
+  ],
+  "features": [
+    [
+      "Your reading collection",
+      "Follow RSS feeds, browse articles and keep read state and saved items with your library."
+    ],
+    [
+      "Local desktop storage",
+      "The Go backend owns feed polling, synchronization and SQLite while Electron presents the reader."
+    ],
+    [
+      "Optional hosted reading",
+      "A multi-tenant server connects the web reader and server-backed clients to a shared library."
+    ],
+    [
+      "Read across devices",
+      "The SwiftUI iOS client delegates feeds and state to the server. Bazaar’s News Android wrapper opens the hosted reader."
+    ]
+  ],
+  "connections": [
+    [
+      "RSS feeds over HTTP",
+      "The backend fetches and polls subscriptions."
+    ],
+    [
+      "JSON-RPC",
+      "Desktop uses newline-delimited stdin/stdout messages; hosted web uses authenticated same-origin RPC."
+    ],
+    [
+      "Gravitas PKCE",
+      "Account access for the hosted service."
+    ]
+  ],
+  "note": "The iOS app is a server client. The News Android wrapper is published by the appstore repository and requires a network connection.",
+  "accent": "#f0bf9a",
+  "icon": "rss.png",
+  "live": "https://news.gravitas.cool",
+  "evidence": [
+    "README.md",
+    "docs/architecture.md"
+  ],
+  "slug": "rss",
+  "repository": "https://github.com/jeethsuresh/rss",
+  "canonical": "https://jeethsuresh.github.io/rss/",
+  "reviewed_on": "2026-11-29",
+  "source_revision": "e4c285b68fc843cb4d3a62a87b5995590bce394c",
+  "store_listing": true,
+  "store_url": "https://apps.gravitas.cool/apps/rss",
+  "store_label": "View in Bazaar",
+  "icon_file": "product.png",
+  "related": [
+    {
+      "repo": "appstore",
+      "name": "Bazaar"
+    },
+    {
+      "repo": "river",
+      "name": "River"
+    },
+    {
+      "repo": "office",
+      "name": "Office"
+    },
+    {
+      "repo": "spacetime",
+      "name": "Spacetime"
+    }
+  ]
+}
