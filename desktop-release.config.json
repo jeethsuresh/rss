@@ -2,12 +2,11 @@
   "name": "RSS Reader",
   "directory": "apps/desktop",
   "engine": "electron",
-  "version": "0.1.9",
-  "versionCode": 1009,
+  "version": "0.1.10",
+  "versionCode": 1010,
   "bunVersion": "1.4.0",
   "changes": [
-    "The article finish control now responds to your pull and carries you into the next article.",
-    "Article pages have more comfortable reading width and a clearer stopping point at the end of your list."
+    "See the app version and release date under General in Settings."
   ],
   "schemaVersion": 1,
   "slug": "rss",

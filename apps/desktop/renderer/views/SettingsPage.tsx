@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
+import { useSyncExternalStore, useCallback, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import type {
   AILogEntry,
   AIStatus,
@@ -28,6 +28,31 @@ type Props = {
 };
 
 type SettingsSection = "server" | "general" | "permissions" | "feeds" | "ai" | "sports" | "errors";
+
+// The Android shell publishes its own release after the hosted page loads.
+function subscribeToRelease(refresh: () => void) {
+  window.addEventListener("gravitas:release", refresh);
+  return () => window.removeEventListener("gravitas:release", refresh);
+}
+
+function VersionDetails() {
+  const android = useSyncExternalStore(
+    subscribeToRelease,
+    () => document.documentElement.dataset.androidRelease,
+    () => undefined,
+  );
+  const date = import.meta.env.RELEASE_DATE;
+  return (
+    <section className="muted">
+      <h2>Version</h2>
+      {android && <p>Android {android}</p>}
+      <p>
+        {android && "Web "}{import.meta.env.APP_VERSION} · Released{" "}
+        <time dateTime={date}>{date}</time>
+      </p>
+    </section>
+  );
+}
 
 export function SettingsPage({
   backend,
@@ -514,6 +539,7 @@ export function SettingsPage({
                 />
                 Mark read on open
               </label>
+              <VersionDetails />
             </section>
           )}
 
