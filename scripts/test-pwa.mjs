@@ -334,7 +334,16 @@ try {
       true,
     );
     await navigateTo("Settings");
-    await page.getByRole("button", { name: "General", exact: true }).waitFor();
+    await page.getByRole("button", { name: "General", exact: true }).click();
+    const version = page.locator(".settings-section section").filter({ hasText: "Version" });
+    await version.waitFor();
+    assert.match(await version.innerText(), /\d+\.\d+\.\d+ · Released \d{4}-\d{2}-\d{2}/);
+    await page.evaluate(() => {
+      document.documentElement.dataset.androidRelease = "2.5.3 · Released 2024-02-29";
+      window.dispatchEvent(new Event("gravitas:release"));
+    });
+    await version.getByText("Android 2.5.3 · Released 2024-02-29").waitFor();
+    assert.match(await version.innerText(), /Web \d+\.\d+\.\d+/);
     await page.getByRole("button", { name: "Permissions", exact: true }).click();
     await page.getByRole("heading", { name: "App", exact: true }).waitFor();
     if (mobile) {

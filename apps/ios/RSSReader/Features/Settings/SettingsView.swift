@@ -1,6 +1,12 @@
 import SwiftUI
 
 struct SettingsView: View {
+    private static let releaseDate: String = {
+        guard let file = Bundle.main.url(forResource: "release-date", withExtension: "txt"),
+              let date = try? String(contentsOf: file, encoding: .utf8) else { return "Unavailable" }
+        return date.trimmingCharacters(in: .whitespacesAndNewlines)
+    }()
+
     @Environment(SessionStore.self) private var session
     @State private var info: SystemInfo?
 
@@ -46,11 +52,15 @@ struct SettingsView: View {
                     NavigationLink { FolderManagementView() } label: { Label("Folders", systemImage: "folder.fill").foregroundStyle(JoyPalette.sunflower) }
                     NavigationLink { AISettingsView() } label: { Label("Stories & AI", systemImage: "sparkles").foregroundStyle(JoyPalette.coral) }
                 }
+                Section("Version") {
+                    LabeledContent("RSS Reader", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "Development build")
+                    LabeledContent("Release date", value: Self.releaseDate)
+                }
                 Section("Server") {
                     LabeledContent("Account", value: user?.username ?? "")
                     if let server = session.serverURL { LabeledContent("Address", value: server.absoluteString) }
                     if let info {
-                        LabeledContent("Version", value: info.version)
+                        LabeledContent("Server version", value: info.version)
                         LabeledContent("Protocol", value: String(info.protocolVersion))
                     }
                     Button("Sign out", systemImage: "rectangle.portrait.and.arrow.right", role: .destructive) {

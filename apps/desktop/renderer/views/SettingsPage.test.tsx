@@ -29,6 +29,12 @@ function render(backend: Partial<ReaderBackend>, initialSection: "server" | "gen
 }
 
 describe("desktop server settings", () => {
+  test("shows a read-only version section without a server connection", () => {
+    const html = render({}, "general");
+    expect(html).toContain("<h2>Version</h2>");
+    expect(html).toContain("Released");
+  });
+
   test("shows server login controls when the sync bridge is available", () => {
     const html = render({ sync: {} as NonNullable<ReaderBackend["sync"]> }, "server");
     expect(html).toContain("Server sync");
